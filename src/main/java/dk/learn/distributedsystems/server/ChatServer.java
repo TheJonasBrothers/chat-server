@@ -19,25 +19,31 @@ public class ChatServer {
     public void start() {
 
         try(ServerSocket serverSocket = new ServerSocket(port)){
-            try(Socket socket = serverSocket.accept()){
-                BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-                PrintWriter output = new PrintWriter(socket.getOutputStream(),true);
-
-                while(true){
-
-                    String line = input.readLine();
-                    System.out.println("Server received: " + line);
-                    if(line.equals("stop")){
-                        break;
-                    }
-                    output.println("Echo from server: "+ line);
-
-                }
-            }
+            getSocket(serverSocket);
 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public void getSocket(ServerSocket serverSocket) {
+        try(Socket socket = serverSocket.accept()){
+            BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            PrintWriter output = new PrintWriter(socket.getOutputStream(),true);
+
+            while(true){
+
+                String line = input.readLine();
+                System.out.println("Server received: " + line);
+                if(line.equals("stop")){
+                    break;
+                }
+                output.println("Echo from server: "+ line);
+
+            }
+        }catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
